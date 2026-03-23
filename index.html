@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etihad Airways 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8965A;
+    --gold-light: #E8B87A;
+    --dark: #0A0D14;
+    --dark-2: #12161F;
+    --dark-3: #1C2230;
+    --text: #E8E4DC;
+    --muted: #8A8FA0;
+    --accent: #4E9EBC;
+    --white: #FAFAF8;
+    --green: #6DCA8A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--dark); font-family: 'DM Sans', sans-serif; color: var(--text); width: 800px; margin: 0 auto; }
+
+  .header { background: linear-gradient(135deg, #0A0D14 0%, #1C2230 50%, #0A0D14 100%); position: relative; overflow: hidden; }
+  .header-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(200,150,90,0.12) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 30%, rgba(78,158,188,0.08) 0%, transparent 60%); }
+  .header-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 36px 40px 28px; }
+  .logo-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .logo-icon { width: 52px; height: 52px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  .airline-name { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; letter-spacing: 2px; color: var(--white); }
+  .year-badge { font-family: 'Playfair Display', serif; font-size: 96px; font-weight: 900; line-height: 1; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -2px; }
+  .tagline { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  .divider-gold { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 16px auto; }
+  .record-banner { background: linear-gradient(90deg, transparent, rgba(200,150,90,0.15), rgba(200,150,90,0.15), transparent); border-top: 1px solid rgba(200,150,90,0.3); border-bottom: 1px solid rgba(200,150,90,0.3); padding: 8px 20px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text); text-align: center; width: 100%; margin-top: 12px; }
+
+  .kpi-section { background: var(--dark-2); border-top: 1px solid rgba(200,150,90,0.2); border-bottom: 1px solid rgba(200,150,90,0.2); }
+  .kpi-row { display: flex; }
+  .kpi-card { flex: 1; padding: 24px 16px; text-align: center; position: relative; }
+  .kpi-card:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 20%; bottom: 20%; width: 1px; background: linear-gradient(180deg, transparent, rgba(200,150,90,0.3), transparent); }
+  .kpi-icon { font-size: 20px; margin-bottom: 8px; }
+  .kpi-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .kpi-value { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--white); line-height: 1; }
+  .kpi-unit { font-size: 13px; font-weight: 300; color: var(--muted); }
+  .kpi-change { font-size: 11px; margin-top: 5px; color: var(--green); }
+  .kpi-change::before { content: '↑ '; }
+  .kpi-change.neutral::before { content: ''; }
+
+  .body { padding: 0 36px 36px; background: var(--dark); }
+  .section { margin-top: 28px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .section-icon { font-size: 18px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
+  .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(200,150,90,0.4), transparent); }
+
+  /* PROFIT SPOTLIGHT */
+  .profit-box { background: linear-gradient(135deg, #1A1A0A, #0A0D14); border: 1px solid rgba(200,150,90,0.4); border-radius: 12px; padding: 20px 24px; text-align: center; }
+  .profit-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .profit-value { font-family: 'Playfair Display', serif; font-size: 58px; font-weight: 900; color: var(--white); line-height: 1; }
+  .profit-sub { font-size: 13px; color: var(--text); margin-top: 5px; }
+  .profit-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 14px; border-top: 1px solid rgba(200,150,90,0.15); padding-top: 14px; }
+  .profit-stat-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .profit-stat-value { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--gold); }
+
+  /* FLEET */
+  .fleet-hero { background: var(--dark-3); border: 1px solid rgba(200,150,90,0.15); border-radius: 12px; padding: 20px 24px; }
+  .fleet-top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .fleet-count { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 900; color: var(--gold); line-height: 1; }
+  .fleet-count span { font-size: 18px; color: var(--muted); margin-left: 4px; }
+  .fleet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fleet-maker { background: rgba(255,255,255,0.03); border-radius: 8px; padding: 12px 14px; border-left: 3px solid; }
+  .fleet-maker.boeing { border-color: var(--accent); }
+  .fleet-maker.airbus { border-color: #E07070; }
+  .fleet-maker.narrow { border-color: var(--gold); }
+  .fleet-maker-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .fleet-type-row { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; }
+  .fleet-type-name { font-size: 12px; color: var(--text); }
+  .fleet-type-count { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--white); }
+  .fleet-future { margin-top: 10px; padding: 10px 14px; background: rgba(200,150,90,0.05); border-radius: 6px; border: 1px solid rgba(200,150,90,0.12); font-size: 12px; color: var(--muted); }
+  .fleet-future strong { color: var(--text); }
+
+  /* DESTINATIONS */
+  .dest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dest-card { background: var(--dark-3); border: 1px solid rgba(200,150,90,0.1); border-radius: 8px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  .dest-flag { font-size: 22px; }
+  .dest-city { font-size: 14px; font-weight: 500; color: var(--white); }
+  .dest-route { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+  /* ANNOUNCE */
+  .announce-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .announce-card { background: var(--dark-3); border: 1px solid rgba(200,150,90,0.12); border-radius: 8px; padding: 14px 16px; }
+  .announce-card.full { grid-column: span 2; }
+  .announce-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+  .announce-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .announce-text strong { color: var(--white); }
+
+  /* ACHIEVEMENTS */
+  .achieve-list { display: flex; flex-direction: column; gap: 10px; }
+  .achieve-item { display: flex; align-items: flex-start; gap: 12px; background: var(--dark-3); border-radius: 8px; padding: 12px 14px; border-left: 3px solid var(--gold); }
+  .achieve-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-top: 5px; flex-shrink: 0; }
+  .achieve-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .achieve-text strong { color: var(--white); }
+
+  .footer { background: var(--dark-2); border-top: 1px solid rgba(200,150,90,0.15); padding: 16px 36px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-text { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 14px; color: var(--gold); letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-bg"></div>
+  <div class="header-content">
+    <div class="logo-row">
+      <div class="logo-icon">✈</div>
+      <div class="airline-name">ETIHAD AIRWAYS</div>
+    </div>
+    <div class="year-badge">2025</div>
+    <div class="divider-gold"></div>
+    <div class="tagline">Full Year Results · Abu Dhabi, UAE</div>
+    <div class="record-banner">🏆 4th consecutive year of profitability · Fastest-growing full-service carrier globally</div>
+  </div>
+</div>
+
+<div class="kpi-section">
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon">👥</div>
+      <div class="kpi-label">Passengers</div>
+      <div class="kpi-value">22.4<span>M</span></div>
+      <div class="kpi-change">21% YoY</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">✈</div>
+      <div class="kpi-label">Fleet</div>
+      <div class="kpi-value">127<span></span></div>
+      <div class="kpi-change">+29 aircraft</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">🌍</div>
+      <div class="kpi-label">Destinations</div>
+      <div class="kpi-value">110<span></span></div>
+      <div class="kpi-change">+16 routes in 2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">💺</div>
+      <div class="kpi-label">Load Factor</div>
+      <div class="kpi-value">88.3<span>%</span></div>
+      <div class="kpi-change">+2pp YoY</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">✈</div>
+      <div class="kpi-label">Daily Flights</div>
+      <div class="kpi-value">300<span>+</span></div>
+      <div class="kpi-change neutral">Passenger flights</div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- PROFIT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <div class="section-title">Financial Highlights</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="profit-box">
+      <div class="profit-label">Full Year Net Profit After Tax — 2025</div>
+      <div class="profit-value">$698M</div>
+      <div class="profit-sub">Strongest annual performance in Etihad's history · +47% year-on-year</div>
+      <div class="profit-stats">
+        <div>
+          <div class="profit-stat-label">Revenue Growth</div>
+          <div class="profit-stat-value">+16% YoY</div>
+        </div>
+        <div>
+          <div class="profit-stat-label">Profit Margin</div>
+          <div class="profit-stat-value">8.4%</div>
+        </div>
+        <div>
+          <div class="profit-stat-label">Fitch Rating</div>
+          <div class="profit-stat-value">AA–</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLEET -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🛩️</div>
+      <div class="section-title">Fleet</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="fleet-hero">
+      <div class="fleet-top">
+        <div class="fleet-count">127 <span>Aircraft — Largest in Etihad's history</span></div>
+      </div>
+      <div class="fleet-grid">
+        <div class="fleet-maker boeing">
+          <div class="fleet-maker-label">Boeing</div>
+          <div class="fleet-type-row"><div class="fleet-type-name">787-9 Dreamliner</div><div class="fleet-type-count">37</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">787-10 Dreamliner</div><div class="fleet-type-count">10</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">777-300ER</div><div class="fleet-type-count">9</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">777F (Freighter)</div><div class="fleet-type-count">6</div></div>
+        </div>
+        <div class="fleet-maker airbus">
+          <div class="fleet-maker-label">Airbus Wide-Body</div>
+          <div class="fleet-type-row"><div class="fleet-type-name">A350-1000</div><div class="fleet-type-count">14</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">A380-800</div><div class="fleet-type-count">7</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">A330-200</div><div class="fleet-type-count">~10</div></div>
+        </div>
+        <div class="fleet-maker narrow" style="grid-column:span 2;">
+          <div class="fleet-maker-label">Airbus Narrow-Body (incl. new A321LR ✦)</div>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;">
+            <div class="fleet-type-row" style="gap:16px;"><div class="fleet-type-name">A321LR ✦ New 2025</div><div class="fleet-type-count" style="margin-left:8px;">5+</div></div>
+            <div class="fleet-type-row" style="gap:16px;"><div class="fleet-type-name">A320 / A321 family</div><div class="fleet-type-count" style="margin-left:8px;">~29</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:6px;">First A321LR in region with First Class suites & lie-flat Business — inaugural flight to Phuket, August 2025</div>
+        </div>
+      </div>
+      <div class="fleet-future"><strong>2025 addition:</strong> 29 aircraft added — A321LR, A350, B787 deliveries + A380 reactivations. Boeing order of 28 wide-bodies signed May 2025.</div>
+    </div>
+  </div>
+
+  <!-- DESTINATIONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📍</div>
+      <div class="section-title">New Destinations (2025)</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card"><div class="dest-flag">🇺🇸</div><div class="dest-info"><div class="dest-city">Atlanta</div><div class="dest-route">New North America route</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🇻🇳</div><div class="dest-info"><div class="dest-city">Hanoi</div><div class="dest-route">Southeast Asia expansion</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🇭🇰</div><div class="dest-info"><div class="dest-city">Hong Kong</div><div class="dest-route">Northeast Asia expansion</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🇰🇭</div><div class="dest-info"><div class="dest-city">Phnom Penh</div><div class="dest-route">Southeast Asia expansion</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🇨🇿</div><div class="dest-info"><div class="dest-city">Prague</div><div class="dest-route">Europe expansion</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🇵🇱</div><div class="dest-info"><div class="dest-city">Warsaw</div><div class="dest-route">Europe expansion</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🇪🇹</div><div class="dest-info"><div class="dest-city">Addis Ababa</div><div class="dest-route">Africa expansion</div></div></div>
+      <div class="dest-card" style="background:rgba(200,150,90,0.06);border-color:rgba(200,150,90,0.25);">
+        <div class="dest-flag">🌐</div>
+        <div class="dest-info"><div class="dest-city">31 new destinations</div><div class="dest-route">Launched or announced in 12 months</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📢</div>
+      <div class="section-title">Key Announcements</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="announce-grid">
+      <div class="announce-card">
+        <div class="announce-label">Product Innovation</div>
+        <div class="announce-text"><strong>A321LR — First in Region</strong> with First Class private suites & lie-flat Business on a narrow-body. Inaugural flight to Phuket, Aug 2025</div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-label">Fleet Order</div>
+        <div class="announce-text"><strong>28 Boeing wide-bodies</strong> ordered May 2025, reinforcing long-term fleet growth ambitions</div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-label">Credit Rating</div>
+        <div class="announce-text"><strong>Fitch upgraded to AA–</strong> in Dec 2025 — second consecutive upgrade, now the highest publicly-rated airline globally</div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-label">Hub Strategy</div>
+        <div class="announce-text"><strong>Abu Dhabi stopover programme</strong> grew to 170,000 visitors — more than double 2024 — directly supporting UAE tourism goals</div>
+      </div>
+      <div class="announce-card full">
+        <div class="announce-label">Growth Milestone</div>
+        <div class="announce-text"><strong>20 million passengers on a rolling 12-month basis</strong> achieved for the first time — reached July 2025. +21% ASK growth, 105,000+ annual landings, fastest-growing full-service carrier in the world</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🏆</div>
+      <div class="section-title">Achievements</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="achieve-list">
+      <div class="achieve-item"><div class="achieve-dot"></div><div class="achieve-text"><strong>Fastest-growing global full-service network carrier in 2025</strong> — 21% passenger growth YoY, nearly half of UAE's total passenger growth driven by Etihad</div></div>
+      <div class="achieve-item"><div class="achieve-dot"></div><div class="achieve-text"><strong>4th consecutive year of profitability</strong> — $698M net profit, +47% YoY, profit margin more than double the IATA industry average of 3.9%</div></div>
+      <div class="achieve-item"><div class="achieve-dot"></div><div class="achieve-text"><strong>Record customer satisfaction</strong> — NPS improvement across all cabins. First Class NPS reached 80, highest-ever, among the best in the global industry</div></div>
+      <div class="achieve-item"><div class="achieve-dot"></div><div class="achieve-text"><strong>25+ major international awards</strong> in 2025 including Best Airline in the Middle East (multiple bodies), Best Business Class (Middle East), Environmental Airline of the Year</div></div>
+      <div class="achieve-item"><div class="achieve-dot"></div><div class="achieve-text"><strong>Single-month record</strong> — July 2025 saw the highest number of aircraft deliveries ever in a single month (5 aircraft), including the first A321LR</div></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-text">Sources: Etihad Airways Full Year 2025 Results · Q1–Q3 2025 Press Releases · Fitch Ratings · IATA</div>
+  <div class="footer-logo">ETIHAD 2025</div>
+</div>
+
+</body>
+</html>
