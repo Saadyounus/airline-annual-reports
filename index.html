@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qatar Airways FY2024-25</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #8B1A2D;
+    --maroon-light: #B02840;
+    --maroon-deep: #5C0F1E;
+    --silver: #C8CFDA;
+    --silver-light: #E2E6EC;
+    --dark: #0C0B0E;
+    --dark-2: #141218;
+    --dark-3: #1C1820;
+    --text: #DDD8E0;
+    --muted: #7A7480;
+    --gold: #D4AF6A;
+    --white: #F8F6FA;
+    --green: #6DCA8A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--dark); font-family: 'Outfit', sans-serif; color: var(--text); width: 800px; margin: 0 auto; }
+
+  .header { background: linear-gradient(150deg, #0C0B0E 0%, #1C0810 40%, #0C0B0E 100%); position: relative; overflow: hidden; }
+  .header-geo { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 90% at 75% 60%, rgba(139,26,45,0.25) 0%, transparent 65%), radial-gradient(ellipse 40% 50% at 15% 40%, rgba(212,175,106,0.06) 0%, transparent 50%); }
+  .header-pattern { position: absolute; inset: 0; opacity: 0.04; background-image: repeating-linear-gradient(45deg, rgba(200,207,218,0.5) 0px, rgba(200,207,218,0.5) 1px, transparent 1px, transparent 28px); }
+  .header-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 40px 40px 30px; }
+  .logo-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .logo-icon { width: 54px; height: 54px; background: linear-gradient(135deg, var(--maroon), var(--maroon-light)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 4px 20px rgba(139,26,45,0.4); }
+  .airline-name { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600; letter-spacing: 3px; color: var(--white); }
+  .year-badge { font-family: 'Cormorant Garamond', serif; font-size: 90px; font-weight: 700; line-height: 1; background: linear-gradient(135deg, var(--maroon-light) 0%, #D44060 40%, var(--maroon) 70%, var(--maroon-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -3px; }
+  .fy-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-top: -4px; }
+  .tagline { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  .divider-maroon { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, var(--maroon-light), transparent); margin: 14px auto; }
+  .award-banner { background: linear-gradient(90deg, transparent, rgba(139,26,45,0.2), rgba(139,26,45,0.2), transparent); border-top: 1px solid rgba(139,26,45,0.4); border-bottom: 1px solid rgba(139,26,45,0.4); padding: 8px 20px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--silver-light); text-align: center; width: 100%; margin-top: 12px; }
+
+  .kpi-section { background: var(--dark-2); border-top: 1px solid rgba(139,26,45,0.3); border-bottom: 1px solid rgba(139,26,45,0.3); }
+  .kpi-row { display: flex; }
+  .kpi-card { flex: 1; padding: 22px 14px; text-align: center; position: relative; }
+  .kpi-card:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 20%; bottom: 20%; width: 1px; background: linear-gradient(180deg, transparent, rgba(139,26,45,0.4), transparent); }
+  .kpi-icon { font-size: 18px; margin-bottom: 7px; }
+  .kpi-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--maroon-light); margin-bottom: 5px; }
+  .kpi-value { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; color: var(--white); line-height: 1; }
+  .kpi-unit { font-size: 12px; font-weight: 300; color: var(--muted); }
+  .kpi-change { font-size: 11px; margin-top: 4px; color: var(--green); }
+  .kpi-change::before { content: '↑ '; }
+  .kpi-change.neutral::before { content: ''; }
+
+  .body { padding: 0 36px 36px; background: var(--dark); }
+  .section { margin-top: 26px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .section-icon { font-size: 17px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--maroon-light); letter-spacing: 1px; }
+  .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(139,26,45,0.5), transparent); }
+
+  /* PROFIT */
+  .profit-box { background: linear-gradient(135deg, var(--maroon-deep), #0C0B0E); border: 1px solid rgba(139,26,45,0.4); border-radius: 12px; padding: 20px 24px; text-align: center; }
+  .profit-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .profit-value { font-family: 'Cormorant Garamond', serif; font-size: 60px; font-weight: 700; color: var(--white); line-height: 1; }
+  .profit-sub { font-size: 13px; color: var(--silver); margin-top: 5px; }
+  .profit-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 14px; border-top: 1px solid rgba(139,26,45,0.2); padding-top: 14px; }
+  .profit-stat-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .profit-stat-value { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--maroon-light); }
+
+  /* SKYTRAX */
+  .skytrax-box { background: linear-gradient(135deg, var(--maroon-deep), #2A0812); border: 1px solid rgba(139,26,45,0.5); border-radius: 12px; padding: 20px 24px; }
+  .skytrax-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .skytrax-sub { font-size: 12px; color: var(--silver); margin-bottom: 14px; }
+  .skytrax-awards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .skytrax-award { background: rgba(255,255,255,0.05); border-radius: 6px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+  .skytrax-medal { font-size: 20px; }
+  .skytrax-award-text { font-size: 12px; color: var(--silver-light); line-height: 1.3; }
+
+  /* FLEET */
+  .fleet-hero { background: var(--dark-3); border: 1px solid rgba(139,26,45,0.2); border-radius: 10px; padding: 20px 24px; }
+  .fleet-top { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .fleet-count { font-family: 'Cormorant Garamond', serif; font-size: 54px; font-weight: 700; color: var(--maroon-light); line-height: 1; }
+  .fleet-count span { font-size: 18px; color: var(--muted); margin-left: 4px; }
+  .fleet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fleet-maker { background: rgba(255,255,255,0.02); border-radius: 8px; padding: 12px 14px; border-left: 3px solid; }
+  .fleet-maker.boeing { border-color: #4E9EBC; }
+  .fleet-maker.airbus { border-color: var(--maroon-light); }
+  .fleet-maker-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .fleet-type-row { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; }
+  .fleet-type-name { font-size: 12px; color: var(--text); }
+  .fleet-type-count { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 700; color: var(--white); }
+
+  /* DEST */
+  .dest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dest-card { background: var(--dark-3); border: 1px solid rgba(139,26,45,0.12); border-radius: 8px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  .dest-flag { font-size: 22px; }
+  .dest-city { font-size: 14px; font-weight: 500; color: var(--white); }
+  .dest-route { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+  /* ANNOUNCE */
+  .announce-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .announce-card { background: var(--dark-3); border: 1px solid rgba(139,26,45,0.12); border-radius: 8px; padding: 14px 16px; }
+  .announce-card.full { grid-column: span 2; }
+  .announce-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--maroon-light); margin-bottom: 5px; }
+  .announce-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .announce-text strong { color: var(--white); }
+
+  /* ACHIEVE */
+  .achieve-list { display: flex; flex-direction: column; gap: 9px; }
+  .achieve-item { display: flex; align-items: flex-start; gap: 12px; background: var(--dark-3); border-radius: 8px; padding: 12px 14px; border-left: 3px solid var(--maroon); }
+  .achieve-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--maroon-light); margin-top: 4px; flex-shrink: 0; }
+  .achieve-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .achieve-text strong { color: var(--white); }
+
+  .footer { background: var(--dark-2); border-top: 1px solid rgba(139,26,45,0.2); padding: 16px 36px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-text { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--maroon-light); letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-geo"></div>
+  <div class="header-pattern"></div>
+  <div class="header-content">
+    <div class="logo-row">
+      <div class="logo-icon">✈</div>
+      <div class="airline-name">QATAR AIRWAYS</div>
+    </div>
+    <div class="year-badge">FY24-25</div>
+    <div class="fy-label">Financial Year ended 31 March 2025</div>
+    <div class="divider-maroon"></div>
+    <div class="tagline">Strongest Results in History · Doha, Qatar</div>
+    <div class="award-banner">🏆 Skytrax World's Best Airline — 8th Time in history</div>
+  </div>
+</div>
+
+<div class="kpi-section">
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon">👥</div>
+      <div class="kpi-label">Passengers</div>
+      <div class="kpi-value">43.1<span>M</span></div>
+      <div class="kpi-change">8% YoY</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">🌍</div>
+      <div class="kpi-label">Destinations</div>
+      <div class="kpi-value">170<span>+</span></div>
+      <div class="kpi-change neutral">Global network</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">✈</div>
+      <div class="kpi-label">Fleet</div>
+      <div class="kpi-value">230<span>+</span></div>
+      <div class="kpi-change neutral">Passenger aircraft</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">💺</div>
+      <div class="kpi-label">Load Factor</div>
+      <div class="kpi-value">85<span>%</span></div>
+      <div class="kpi-change">+2pp YoY</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">💰</div>
+      <div class="kpi-label">Revenue</div>
+      <div class="kpi-value">$23.6<span>B</span></div>
+      <div class="kpi-change">6% YoY</div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- SKYTRAX -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🏆</div>
+      <div class="section-title">Skytrax World Airline Awards 2024</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="skytrax-box">
+      <div class="skytrax-title">World's Best Airline — 8th Time</div>
+      <div class="skytrax-sub">2011, 2012, 2015, 2017, 2019, 2021, 2022, 2024 — most ever by any airline. First to have its airline, airport, and airport retail all crowned World's Best simultaneously</div>
+      <div class="skytrax-awards">
+        <div class="skytrax-award"><div class="skytrax-medal">🥇</div><div class="skytrax-award-text">World's Best Airline — Skytrax 2024</div></div>
+        <div class="skytrax-award"><div class="skytrax-medal">💼</div><div class="skytrax-award-text">World's Best Business Class (Qsuite)</div></div>
+        <div class="skytrax-award"><div class="skytrax-medal">🛋️</div><div class="skytrax-award-text">World's Best Business Class Lounge</div></div>
+        <div class="skytrax-award"><div class="skytrax-medal">🌏</div><div class="skytrax-award-text">Best Airline in the Middle East</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFIT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <div class="section-title">Financial Highlights (FY2024-25)</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="profit-box">
+      <div class="profit-label">Net Group Profit — Strongest in Qatar Airways' history</div>
+      <div class="profit-value">$2.15B</div>
+      <div class="profit-sub">Record profit · +$450M vs prior year · FY ended 31 March 2025</div>
+      <div class="profit-stats">
+        <div><div class="profit-stat-label">Group Revenue</div><div class="profit-stat-value">$23.6B</div></div>
+        <div><div class="profit-stat-label">Cargo Revenue</div><div class="profit-stat-value">+17%</div></div>
+        <div><div class="profit-stat-label">Load Factor</div><div class="profit-stat-value">85%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLEET -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🛩️</div>
+      <div class="section-title">Fleet</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="fleet-hero">
+      <div class="fleet-top">
+        <div class="fleet-count">230+ <span>Passenger Aircraft</span></div>
+        <div style="font-size:12px;color:var(--muted);">284+ total incl. cargo & executive</div>
+      </div>
+      <div class="fleet-grid">
+        <div class="fleet-maker boeing">
+          <div class="fleet-maker-label">Boeing</div>
+          <div class="fleet-type-row"><div class="fleet-type-name">777-300ER</div><div class="fleet-type-count">57</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">787-8 Dreamliner</div><div class="fleet-type-count">30</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">787-9 Dreamliner</div><div class="fleet-type-count">17</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">737 MAX 8</div><div class="fleet-type-count">9</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">777-200LR</div><div class="fleet-type-count">7</div></div>
+        </div>
+        <div class="fleet-maker airbus">
+          <div class="fleet-maker-label">Airbus</div>
+          <div class="fleet-type-row"><div class="fleet-type-name">A350-900</div><div class="fleet-type-count">34</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">A350-1000</div><div class="fleet-type-count">24</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">A320-200</div><div class="fleet-type-count">29</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">A380-800</div><div class="fleet-type-count">8</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">A330-200/300</div><div class="fleet-type-count">10</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANNOUNCE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📢</div>
+      <div class="section-title">Key Announcements</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="announce-grid">
+      <div class="announce-card">
+        <div class="announce-label">Technology First</div>
+        <div class="announce-text"><strong>First airline globally</strong> to install Starlink super-fast Wi-Fi on its Boeing 777 fleet — rolled out across the network</div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-label">AI Innovation</div>
+        <div class="announce-text"><strong>Conversational AI integrated into Sama</strong> — the world's first AI-powered digital cabin crew, enhanced with generative AI</div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-label">Airport Expansion</div>
+        <div class="announce-text"><strong>Hamad International Airport</strong> capacity expanded to 65M passengers annually — World's Best Airport (Skytrax), 3rd time</div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-label">Historic Fleet Order</div>
+        <div class="announce-text"><strong>210 Boeing aircraft</strong> committed — largest widebody order in commercial aviation history, incl. 130 Dreamliners</div>
+      </div>
+      <div class="announce-card full">
+        <div class="announce-label">Strategic Investments</div>
+        <div class="announce-text"><strong>Equity stakes</strong> acquired in Virgin Australia and Airlink (South Africa) · Strategic alliance with Air Italy · Further aircraft and engine orders placed to ensure fleet remains at forefront of commercial aviation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🎖️</div>
+      <div class="section-title">Achievements</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="achieve-list">
+      <div class="achieve-item"><div class="achieve-dot"></div><div class="achieve-text"><strong>Record Group profit $2.15B</strong> — strongest in Qatar Airways Group's 27-year history, on record revenue of $23.6B</div></div>
+      <div class="achieve-item"><div class="achieve-dot"></div><div class="achieve-text"><strong>43.1 million passengers carried</strong> — with 85% load factor and 262.9 billion available seat kilometres (+4% YoY)</div></div>
+      <div class="achieve-item"><div class="achieve-dot"></div><div class="achieve-text"><strong>Qatar Airways Cargo</strong> — World's #1 air cargo carrier · Cargo revenue +17%, best result since COVID period</div></div>
+      <div class="achieve-item"><div class="achieve-dot"></div><div class="achieve-text"><strong>Hamad International Airport</strong> — World's Best Airport (Skytrax, 3rd time) + World's Best Airport Shopping for 2nd consecutive year</div></div>
+      <div class="achieve-item"><div class="achieve-dot"></div><div class="achieve-text"><strong>Qsuite recognised</strong> as World's Best Business Class globally for multiple years running — first airline with a double bed in business class</div></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-text">Sources: Qatar Airways Group FY2024-25 Annual Report (May 2025) · Skytrax World Airline Awards · Euronews · One Mile at a Time</div>
+  <div class="footer-logo">QATAR AIRWAYS FY24-25</div>
+</div>
+
+</body>
+</html>
