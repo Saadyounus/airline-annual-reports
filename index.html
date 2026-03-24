@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emirates FY2024-25</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-light: #E0253E;
+    --red-deep: #8C0A20;
+    --gold: #BFA06A;
+    --gold-light: #D4B97A;
+    --dark: #0B0B0D;
+    --dark-2: #131316;
+    --dark-3: #1A1A1F;
+    --text: #DDD8D0;
+    --muted: #787480;
+    --white: #F6F4F0;
+    --silver: #C0C4CC;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--dark);
+    font-family: 'Barlow', sans-serif;
+    color: var(--text);
+    width: 800px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #0B0B0D 0%, #180508 55%, #0B0B0D 100%);
+  }
+  .header-glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 100% at 60% 70%, rgba(200,16,46,0.22) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 60% at 10% 30%, rgba(191,160,106,0.06) 0%, transparent 50%);
+  }
+  /* Subtle diagonal stripe */
+  .header-lines {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: repeating-linear-gradient(
+      -55deg,
+      rgba(200,16,46,0.8) 0px, rgba(200,16,46,0.8) 1px,
+      transparent 1px, transparent 40px
+    );
+  }
+  .header-content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 42px 40px 32px;
+  }
+  .logo-row {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 20px;
+  }
+  .logo-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--red-deep), var(--red));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 0 30px rgba(200,16,46,0.35);
+  }
+  .airline-name {
+    font-family: 'EB Garamond', serif;
+    font-size: 36px; font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+  .year-badge {
+    font-family: 'EB Garamond', serif;
+    font-size: 90px; font-weight: 800; line-height: 1;
+    background: linear-gradient(130deg, var(--red) 0%, #FF3350 40%, var(--red) 70%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -3px;
+  }
+  .fy-label {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-top: -4px;
+  }
+  .divider-red {
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    margin: 14px auto;
+  }
+  .tagline {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .record-banner {
+    background: linear-gradient(90deg, transparent, rgba(200,16,46,0.15), rgba(200,16,46,0.15), transparent);
+    border-top: 1px solid rgba(200,16,46,0.35);
+    border-bottom: 1px solid rgba(200,16,46,0.35);
+    padding: 9px 20px; margin-top: 14px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--silver); text-align: center; width: 100%;
+  }
+
+  /* KPI ROW */
+  .kpi-section { background: var(--dark-2); border-top: 1px solid rgba(200,16,46,0.25); border-bottom: 1px solid rgba(200,16,46,0.25); }
+  .kpi-row { display: flex; }
+  .kpi-card { flex: 1; padding: 22px 12px; text-align: center; position: relative; }
+  .kpi-card:not(:last-child)::after {
+    content: ''; position: absolute; right: 0; top: 20%; bottom: 20%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(200,16,46,0.3), transparent);
+  }
+  .kpi-icon { font-size: 18px; margin-bottom: 7px; }
+  .kpi-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--red-light); margin-bottom: 5px; }
+  .kpi-value { font-family: 'EB Garamond', serif; font-size: 30px; font-weight: 700; color: var(--white); line-height: 1; }
+  .kpi-unit { font-size: 12px; font-weight: 300; color: var(--muted); }
+  .kpi-change { font-size: 11px; margin-top: 4px; color: #6DCA8A; }
+  .kpi-change::before { content: '↑ '; }
+  .kpi-change.neutral::before { content: ''; }
+
+  /* BODY */
+  .body { padding: 0 36px 36px; background: var(--dark); }
+  .section { margin-top: 26px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .section-icon { font-size: 17px; }
+  .section-title { font-family: 'EB Garamond', serif; font-size: 20px; font-weight: 700; color: var(--red-light); letter-spacing: 1px; }
+  .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(200,16,46,0.5), transparent); }
+
+  /* FLEET */
+  .fleet-hero { background: var(--dark-3); border: 1px solid rgba(200,16,46,0.18); border-radius: 10px; padding: 20px 24px; }
+  .fleet-top { display: flex; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+  .fleet-count { font-family: 'EB Garamond', serif; font-size: 56px; font-weight: 800; color: var(--red-light); line-height: 1; }
+  .fleet-count span { font-size: 18px; color: var(--muted); margin-left: 4px; }
+  .fleet-note { font-size: 12px; color: var(--muted); }
+  .fleet-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .fleet-maker { background: rgba(255,255,255,0.02); border-radius: 8px; padding: 12px 14px; border-left: 3px solid; }
+  .fleet-maker.airbus1 { border-color: var(--red); }
+  .fleet-maker.boeing1 { border-color: #4E9EBC; }
+  .fleet-maker.airbus2 { border-color: var(--gold); }
+  .fleet-maker-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .fleet-type-row { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; }
+  .fleet-type-name { font-size: 12px; color: var(--text); }
+  .fleet-type-count { font-family: 'EB Garamond', serif; font-size: 18px; font-weight: 700; color: var(--white); }
+  .fleet-future {
+    margin-top: 12px; padding: 10px 14px;
+    background: rgba(200,16,46,0.06); border-radius: 6px;
+    border: 1px solid rgba(200,16,46,0.15);
+    font-size: 12px; color: var(--muted);
+  }
+  .fleet-future strong { color: var(--text); }
+
+  /* FINANCIALS */
+  .fin-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .fin-card { background: var(--dark-3); border: 1px solid rgba(200,16,46,0.12); border-radius: 8px; padding: 16px; text-align: center; }
+  .fin-label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .fin-value { font-family: 'EB Garamond', serif; font-size: 26px; font-weight: 700; color: var(--red-light); }
+  .fin-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .fin-card.highlight { border-color: rgba(200,16,46,0.4); background: rgba(200,16,46,0.05); }
+
+  /* DESTINATIONS */
+  .dest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dest-card { background: var(--dark-3); border: 1px solid rgba(200,16,46,0.1); border-radius: 8px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  .dest-flag { font-size: 22px; }
+  .dest-city { font-size: 14px; font-weight: 500; color: var(--white); }
+  .dest-route { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+  /* ANNOUNCE */
+  .announce-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .announce-card { background: var(--dark-3); border: 1px solid rgba(200,16,46,0.1); border-radius: 8px; padding: 14px 16px; }
+  .announce-card.full { grid-column: span 2; }
+  .announce-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--red-light); margin-bottom: 5px; }
+  .announce-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .announce-text strong { color: var(--white); }
+
+  /* ACHIEVEMENTS */
+  .achieve-list { display: flex; flex-direction: column; gap: 9px; }
+  .achieve-item { display: flex; align-items: flex-start; gap: 12px; background: var(--dark-3); border-radius: 8px; padding: 12px 14px; border-left: 3px solid var(--red); }
+  .achieve-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red-light); margin-top: 4px; flex-shrink: 0; }
+  .achieve-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .achieve-text strong { color: var(--white); }
+
+  /* PROFIT BOX */
+  .profit-spotlight {
+    background: linear-gradient(135deg, #180508, #0B0B0D);
+    border: 1px solid rgba(200,16,46,0.4);
+    border-radius: 12px; padding: 20px 24px;
+    text-align: center;
+  }
+  .profit-title { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .profit-value { font-family: 'EB Garamond', serif; font-size: 56px; font-weight: 800; color: var(--white); line-height: 1; }
+  .profit-label { font-size: 13px; color: var(--silver); margin-top: 4px; }
+  .profit-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .profit-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 16px; border-top: 1px solid rgba(200,16,46,0.15); padding-top: 16px; }
+  .profit-stat-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .profit-stat-value { font-family: 'EB Garamond', serif; font-size: 22px; font-weight: 700; color: var(--red-light); }
+
+  /* FOOTER */
+  .footer { background: var(--dark-2); border-top: 1px solid rgba(200,16,46,0.15); padding: 16px 36px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-text { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+  .footer-logo { font-family: 'EB Garamond', serif; font-size: 15px; color: var(--red-light); letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-glow"></div>
+  <div class="header-lines"></div>
+  <div class="header-content">
+    <div class="logo-row">
+      <div class="logo-icon">✈</div>
+      <div class="airline-name">EMIRATES</div>
+    </div>
+    <div class="year-badge">FY24-25</div>
+    <div class="fy-label">Financial Year ended 31 March 2025</div>
+    <div class="divider-red"></div>
+    <div class="tagline">World's Most Profitable Airline · Dubai, UAE</div>
+    <div class="record-banner">🏆 Record-breaking year — Best result in Emirates' 40-year history</div>
+  </div>
+</div>
+
+<!-- KPIs -->
+<div class="kpi-section">
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon">👥</div>
+      <div class="kpi-label">Passengers</div>
+      <div class="kpi-value">53.7<span>M</span></div>
+      <div class="kpi-change">3% YoY</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">🌍</div>
+      <div class="kpi-label">Destinations</div>
+      <div class="kpi-value">140<span>+</span></div>
+      <div class="kpi-change neutral">Across 80+ countries</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">✈</div>
+      <div class="kpi-label">Fleet</div>
+      <div class="kpi-value">261<span></span></div>
+      <div class="kpi-change">+17 vs prior year</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">💺</div>
+      <div class="kpi-label">Load Factor</div>
+      <div class="kpi-value">78.9<span>%</span></div>
+      <div class="kpi-change neutral">Seat cap +4%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">💰</div>
+      <div class="kpi-label">Revenue</div>
+      <div class="kpi-value">$34.9<span>B</span></div>
+      <div class="kpi-change">6% YoY</div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- PROFIT SPOTLIGHT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <div class="section-title">Financial Highlights</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="profit-spotlight">
+      <div class="profit-title">Record Profit After Tax — FY2024-25</div>
+      <div class="profit-value">$5.2B</div>
+      <div class="profit-label">Best result in Emirates' history · World's most profitable airline for the period</div>
+      <div class="profit-sub">Emirates Group profit before tax: $6.2B (+18%) · Group revenue: $39.6B (+6%)</div>
+      <div class="profit-grid">
+        <div>
+          <div class="profit-stat-label">Profit Margin</div>
+          <div class="profit-stat-value">14.9%</div>
+        </div>
+        <div>
+          <div class="profit-stat-label">SkyCargo Revenue</div>
+          <div class="profit-stat-value">+17%</div>
+        </div>
+        <div>
+          <div class="profit-stat-label">Cash Assets</div>
+          <div class="profit-stat-value">$13.5B</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLEET -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🛩️</div>
+      <div class="section-title">Fleet</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="fleet-hero">
+      <div class="fleet-top">
+        <div class="fleet-count">261 <span>Aircraft</span></div>
+        <div class="fleet-note">World's largest A380 & Boeing 777 operator · All-widebody fleet</div>
+      </div>
+      <div class="fleet-grid">
+        <div class="fleet-maker airbus1">
+          <div class="fleet-maker-label">Airbus A380</div>
+          <div class="fleet-type-row"><div class="fleet-type-name">A380-800</div><div class="fleet-type-count">116</div></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:6px;">World's largest A380 fleet · 110 undergoing retrofit</div>
+        </div>
+        <div class="fleet-maker boeing1">
+          <div class="fleet-maker-label">Boeing 777</div>
+          <div class="fleet-type-row"><div class="fleet-type-name">777-300ER</div><div class="fleet-type-count">118</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">777-200LR</div><div class="fleet-type-count">10</div></div>
+          <div class="fleet-type-row"><div class="fleet-type-name">777F (Cargo)</div><div class="fleet-type-count">12</div></div>
+        </div>
+        <div class="fleet-maker airbus2">
+          <div class="fleet-maker-label">Airbus A350 ✦ New</div>
+          <div class="fleet-type-row"><div class="fleet-type-name">A350-900</div><div class="fleet-type-count">17</div></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:6px;">First delivery Nov 2024 · 65 on order</div>
+        </div>
+      </div>
+      <div class="fleet-future">
+        <strong>Future orders:</strong> 205 Boeing 777X · 35 Boeing 787 Dreamliners · 65 Airbus A350-900s — one of aviation's largest ever order books
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW DESTINATIONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📍</div>
+      <div class="section-title">Network Highlights FY2024-25</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card"><div class="dest-flag">🇨🇴</div><div class="dest-info"><div class="dest-city">Bogotá</div><div class="dest-route">via Miami — New route</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🇲🇬</div><div class="dest-info"><div class="dest-city">Madagascar (Antananarivo)</div><div class="dest-route">via Seychelles — New route</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🇰🇭</div><div class="dest-info"><div class="dest-city">Phnom Penh</div><div class="dest-route">Resumed via Singapore</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🇨🇳</div><div class="dest-info"><div class="dest-city">Shenzhen & Hangzhou</div><div class="dest-route">New China routes (FY25-26 H1)</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🇬🇧</div><div class="dest-info"><div class="dest-city">London Stansted</div><div class="dest-route">New premium lounge opened</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🇸🇦</div><div class="dest-info"><div class="dest-city">Jeddah</div><div class="dest-route">New premium lounge + extra capacity</div></div></div>
+      <div class="dest-card"><div class="dest-flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div><div class="dest-info"><div class="dest-city">Edinburgh</div><div class="dest-route">First A350 service — Jan 2025</div></div></div>
+      <div class="dest-card" style="background:rgba(200,16,46,0.06);border-color:rgba(200,16,46,0.3);">
+        <div class="dest-flag">🌐</div>
+        <div class="dest-info"><div class="dest-city">153 Airports</div><div class="dest-route">81 countries & territories</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY ANNOUNCEMENTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📢</div>
+      <div class="section-title">Key Announcements</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="announce-grid">
+      <div class="announce-card">
+        <div class="announce-label">Fleet First</div>
+        <div class="announce-text"><strong>Airbus A350-900 joins fleet</strong> — first delivered Nov 2024, first service Jan 2025 to Edinburgh. Features new Premium Economy cabin</div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-label">Refurbishment</div>
+        <div class="announce-text"><strong>$4 billion retrofit programme</strong> — 36 aircraft (26 A380s + 10 Boeing 777s) fully refurbished in FY24-25 with new interiors</div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-label">Sponsorships</div>
+        <div class="announce-text"><strong>FC Bayern München Platinum Partner</strong> + Real Madrid Basketball + Champions Cup — expanding sports portfolio in H1 2025-26</div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-label">Loyalty</div>
+        <div class="announce-text"><strong>Emirates Skywards: 33M+ members</strong> — 200+ brand partners, 120,000 new members per month</div>
+      </div>
+      <div class="announce-card full">
+        <div class="announce-label">Product Investment</div>
+        <div class="announce-text"><strong>$11M lounge investment</strong> — new First Class lounges at London Stansted & Jeddah; refurbished Paris CDG. A350 Ultra Long Haul variant announced April 2025 — purpose-built for 15+ hour non-stop flights</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🏆</div>
+      <div class="section-title">Awards & Recognition</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="achieve-list">
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <div class="achieve-text"><strong>Best Airline in the World</strong> — ULTRAs 2024, voted by 1.2M global travellers · 8th consecutive year · Sir Tim Clark awarded Lifetime Achievement Award</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <div class="achieve-text"><strong>7 Skytrax Awards (2024)</strong> — including Best Inflight Entertainment, Best Premium Economy (Middle East), World's Leading Airline Brand & First Class</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <div class="achieve-text"><strong>World's Most Profitable Airline</strong> — FY2024-25 ranking. Emirates Group is most profitable aviation group globally, declaring $1.6B dividend to owner ICD</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <div class="achieve-text"><strong>Best International Airline</strong> — Forbes Travel Guide Air Travel Awards; Best Long-Haul Airline — The Times & Sunday Times Travel Awards 2025</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-dot"></div>
+        <div class="achieve-text"><strong>SkyCargo: 2.3M tonnes transported</strong> (+7%) — Cargo remains a significant revenue driver with double-digit growth in AED terms</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-text">Sources: Emirates Group FY2024-25 Annual Report (May 2025) · Skytrax Awards · World Travel Awards · Forbes Travel Guide</div>
+  <div class="footer-logo">EMIRATES FY24-25</div>
+</div>
+
+</body>
+</html>
